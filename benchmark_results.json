@@ -3,74 +3,78 @@
   "repeats": 9,
   "environment": {
     "python": "3.15.2",
-    "sqlite": "3.53.4"
+    "sqlite": "3.53.4",
+    "cryptography": "50.0.2",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "machine": "AMD64"
   },
   "point_lookup": {
     "plaintext": {
-      "median_ms": 1.063,
-      "p95_ms": 1.073,
-      "min_ms": 1.049,
-      "max_ms": 1.094
+      "median_ms": 1.059,
+      "p95_ms": 1.074,
+      "min_ms": 1.032,
+      "max_ms": 1.074
     },
     "deterministic_tag": {
-      "median_ms": 0.048,
-      "p95_ms": 0.051,
-      "min_ms": 0.047,
-      "max_ms": 0.052
+      "median_ms": 0.08,
+      "p95_ms": 0.112,
+      "min_ms": 0.045,
+      "max_ms": 0.112
     },
     "aes_gcm_full_scan": {
-      "median_ms": 95.183,
-      "p95_ms": 99.282,
-      "min_ms": 93.487,
-      "max_ms": 103.922
+      "median_ms": 98.25,
+      "p95_ms": 105.589,
+      "min_ms": 95.053,
+      "max_ms": 105.589
     }
   },
   "range_filter": {
     "plaintext": {
-      "median_ms": 1.249,
-      "p95_ms": 1.266,
-      "min_ms": 1.239,
-      "max_ms": 1.296
+      "median_ms": 1.238,
+      "p95_ms": 1.253,
+      "min_ms": 1.23,
+      "max_ms": 1.253
     },
     "aes_gcm_full_scan": {
-      "median_ms": 88.725,
-      "p95_ms": 89.55,
-      "min_ms": 87.79,
-      "max_ms": 90.152
+      "median_ms": 92.361,
+      "p95_ms": 94.932,
+      "min_ms": 91.111,
+      "max_ms": 94.932
     }
   },
   "aggregate": {
     "plaintext": {
-      "median_ms": 1.567,
-      "p95_ms": 1.588,
-      "min_ms": 1.554,
-      "max_ms": 1.589
+      "median_ms": 1.557,
+      "p95_ms": 1.574,
+      "min_ms": 1.547,
+      "max_ms": 1.574
     },
     "aes_gcm_full_scan": {
-      "median_ms": 87.831,
-      "p95_ms": 88.286,
-      "min_ms": 87.265,
-      "max_ms": 89.632
+      "median_ms": 91.702,
+      "p95_ms": 92.151,
+      "min_ms": 90.593,
+      "max_ms": 92.151
     }
   },
   "join": {
     "plaintext": {
-      "median_ms": 18.517,
-      "p95_ms": 18.607,
-      "min_ms": 18.438,
-      "max_ms": 18.689
+      "median_ms": 19.126,
+      "p95_ms": 19.45,
+      "min_ms": 18.902,
+      "max_ms": 19.45
     },
     "deterministic_tag": {
-      "median_ms": 0.167,
-      "p95_ms": 0.174,
-      "min_ms": 0.161,
-      "max_ms": 0.202
+      "median_ms": 0.164,
+      "p95_ms": 0.183,
+      "min_ms": 0.159,
+      "max_ms": 0.183
     },
     "aes_gcm_full_scan": {
-      "median_ms": 97.512,
-      "p95_ms": 98.14,
-      "min_ms": 96.772,
-      "max_ms": 98.547
+      "median_ms": 98.932,
+      "p95_ms": 99.395,
+      "min_ms": 98.712,
+      "max_ms": 99.395
     }
   },
   "database_bytes": 12152832,

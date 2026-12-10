@@ -11,7 +11,7 @@ python -m pip install -r requirements.txt
 python benchmark.py
 ```
 
-The script generates 50,000 synthetic rows, runs nine measured repetitions after two warm-ups, and rewrites `benchmark.sqlite`, `benchmark_results.json`, and `benchmark_results.csv` in this directory. The SQLite database is included as the database snapshot from the recorded run; rerunning the benchmark replaces it.
+The script deterministically generates 50,000 logical records using arithmetic formulas, runs nine measured repetitions after two warm-ups, and rewrites `benchmark.sqlite`, `benchmark_results.json`, and `benchmark_results.csv` in this directory. AES-GCM uses random nonces, so ciphertext bytes differ when the benchmark is rerun. The SQLite database is included as the database snapshot from the recorded run; rerunning the benchmark replaces it. The script records the nearest-rank p95; with nine samples, this equals the maximum observed time.
 
 ## Included files
 

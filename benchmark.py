@@ -2,18 +2,20 @@ import csv
 import hashlib
 import hmac
 import json
+import math
 import os
+import platform
 import sqlite3
 import statistics
 import time
 
+import cryptography
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 
 ROWS = 50_000
 REPEATS = 9
 WARMUP = 2
-SEED = 20261127
 KEY = hashlib.sha256(b"semester-research-benchmark-key").digest()
 DET_KEY = hashlib.sha256(b"semester-research-deterministic-key").digest()
 DIR = os.path.dirname(os.path.abspath(__file__))
@@ -34,7 +36,8 @@ def timings(func):
         ms, result = elapsed_ms(func)
         values.append(ms)
     ordered = sorted(values)
-    p95 = ordered[max(0, int(0.95 * len(ordered)) - 1)]
+    p95_rank = max(1, math.ceil(0.95 * len(ordered)))
+    p95 = ordered[p95_rank - 1]
     return {
         "median_ms": round(statistics.median(values), 3),
         "p95_ms": round(p95, 3),
@@ -167,7 +170,14 @@ def main():
     results = {
         "rows": ROWS,
         "repeats": REPEATS,
-        "environment": {"python": os.sys.version.split()[0], "sqlite": sqlite3.sqlite_version},
+        "environment": {
+            "python": os.sys.version.split()[0],
+            "sqlite": sqlite3.sqlite_version,
+            "cryptography": cryptography.__version__,
+            "platform": platform.platform(),
+            "processor": platform.processor(),
+            "machine": platform.machine(),
+        },
         "point_lookup": {
             "plaintext": timings(point_plain),
             "deterministic_tag": timings(point_det),
