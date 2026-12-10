@@ -1,0 +1,11 @@
+operation,mode,median_ms,p95_ms
+point_lookup,plaintext,1.063,1.073
+point_lookup,deterministic_tag,0.048,0.051
+point_lookup,aes_gcm_full_scan,95.183,99.282
+range_filter,plaintext,1.249,1.266
+range_filter,aes_gcm_full_scan,88.725,89.55
+aggregate,plaintext,1.567,1.588
+aggregate,aes_gcm_full_scan,87.831,88.286
+join,plaintext,18.517,18.607
+join,deterministic_tag,0.167,0.174
+join,aes_gcm_full_scan,97.512,98.14

@@ -1,0 +1,82 @@
+{
+  "rows": 50000,
+  "repeats": 9,
+  "environment": {
+    "python": "3.15.2",
+    "sqlite": "3.53.4"
+  },
+  "point_lookup": {
+    "plaintext": {
+      "median_ms": 1.063,
+      "p95_ms": 1.073,
+      "min_ms": 1.049,
+      "max_ms": 1.094
+    },
+    "deterministic_tag": {
+      "median_ms": 0.048,
+      "p95_ms": 0.051,
+      "min_ms": 0.047,
+      "max_ms": 0.052
+    },
+    "aes_gcm_full_scan": {
+      "median_ms": 95.183,
+      "p95_ms": 99.282,
+      "min_ms": 93.487,
+      "max_ms": 103.922
+    }
+  },
+  "range_filter": {
+    "plaintext": {
+      "median_ms": 1.249,
+      "p95_ms": 1.266,
+      "min_ms": 1.239,
+      "max_ms": 1.296
+    },
+    "aes_gcm_full_scan": {
+      "median_ms": 88.725,
+      "p95_ms": 89.55,
+      "min_ms": 87.79,
+      "max_ms": 90.152
+    }
+  },
+  "aggregate": {
+    "plaintext": {
+      "median_ms": 1.567,
+      "p95_ms": 1.588,
+      "min_ms": 1.554,
+      "max_ms": 1.589
+    },
+    "aes_gcm_full_scan": {
+      "median_ms": 87.831,
+      "p95_ms": 88.286,
+      "min_ms": 87.265,
+      "max_ms": 89.632
+    }
+  },
+  "join": {
+    "plaintext": {
+      "median_ms": 18.517,
+      "p95_ms": 18.607,
+      "min_ms": 18.438,
+      "max_ms": 18.689
+    },
+    "deterministic_tag": {
+      "median_ms": 0.167,
+      "p95_ms": 0.174,
+      "min_ms": 0.161,
+      "max_ms": 0.202
+    },
+    "aes_gcm_full_scan": {
+      "median_ms": 97.512,
+      "p95_ms": 98.14,
+      "min_ms": 96.772,
+      "max_ms": 98.547
+    }
+  },
+  "database_bytes": 12152832,
+  "observed_security": {
+    "plaintext": "No data confidentiality in storage or query processing.",
+    "deterministic_tag": "Equality and frequency visible; no range or numeric aggregate.",
+    "aes_gcm_full_scan": "No equality/order visible in storage; range and aggregate require client scan/decryption."
+  }
+}
